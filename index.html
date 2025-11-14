@@ -1,0 +1,1490 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NuvienAI - Predictive Health Infrastructure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        
+        .heart-icon {
+            color: #f43f5e;
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #64748b;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #f43f5e;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e293b;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #f43f5e;
+            background: #fef2f2;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #fef2f2 0%, #fce7f3 100%);
+            color: #f43f5e;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #fecdd3;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #0f172a;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-text {
+            font-size: 24px;
+            color: #475569;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-subtext {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-buttons .btn-primary,
+        .hero-buttons .btn-secondary {
+            padding: 20px 40px;
+            font-size: 18px;
+        }
+        
+        .trust-signals {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .trust-icon {
+            color: #f43f5e;
+            font-size: 20px;
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: #fef2f2;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: #f43f5e;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        
+        .stat-sublabel {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .problem-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .problem-section p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .solution-box {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 24px;
+        }
+        
+        .impact-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        /* Case Study */
+        .case-study-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+        
+        .challenge-box {
+            background: linear-gradient(135deg, #fef2f2 0%, #fce7f3 100%);
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #fecdd3;
+        }
+        
+        .challenge-box h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .metric {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #f43f5e;
+        }
+        
+        .results-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid #6ee7b7;
+        }
+        
+        .results-box .metric-value {
+            color: #059669;
+        }
+        
+        .timeline-step {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        
+        .testimonial-box {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+        
+        /* ROI Calculator */
+        .roi-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .roi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+        
+        .calculator-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .input-group {
+            margin-bottom: 30px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 18px;
+        }
+        
+        .results-box-roi {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            padding: 40px;
+            border-radius: 16px;
+        }
+        
+        .result-item {
+            margin-bottom: 30px;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .result-value {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .result-sublabel {
+            font-size: 14px;
+            opacity: 0.75;
+        }
+        
+        /* Comparison Table */
+        .comparison-section {
+            background: #f8fafc;
+            padding: 100px 0;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-top: 60px;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th {
+            padding: 30px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 30px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .nuvienai-badge {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .feature-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .feature-good {
+            color: #f43f5e;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .feature-bad {
+            color: #64748b;
+        }
+        
+        /* FAQ */
+        .faq-section {
+            padding: 100px 0;
+        }
+        
+        .faq-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #0f172a;
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: #64748b;
+            line-height: 1.8;
+        }
+        
+        .faq-answer.active {
+            padding: 0 30px 30px;
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        
+        .faq-icon.active {
+            transform: rotate(180deg);
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 100px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+        
+        .stars {
+            color: #f43f5e;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            color: #475569;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .author-role {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* Impact Stats */
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .impact-stat {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .impact-stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: #f43f5e;
+            margin-bottom: 10px;
+        }
+        
+        .impact-stat-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* CTA Section */
+        .contact-section {
+            background: linear-gradient(135deg, #0f172a 0%, #7c2d12 100%);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+        
+        .contact-section::after {
+            content: '';
+            position: absolute;
+            bottom: 25%;
+            right: 25%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+        
+        .contact-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-section h2 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .contact-section p {
+            font-size: 20px;
+            color: #cbd5e1;
+            margin-bottom: 50px;
+        }
+        
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-form input {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+        }
+        
+        .contact-form button {
+            padding: 20px 50px;
+            font-size: 18px;
+        }
+        
+        .contact-benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .contact-benefit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e1;
+        }
+        
+        /* Footer */
+        footer {
+            background: #020617;
+            color: #94a3b8;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #f43f5e;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .section-header p {
+            font-size: 20px;
+            color: #64748b;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 40px; }
+            .hero-text { font-size: 18px; }
+            .problem-grid, .case-grid, .roi-grid { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+            .contact-form { flex-direction: column; }
+            .contact-form input { min-width: 100%; }
+            .contact-benefits { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <span class="heart-icon">♥</span>
+                <span>NuvienAI</span>
+            </div>
+            <ul>
+                <li><a href="#case-study">Case Study</a></li>
+                <li><a href="#roi">ROI Calculator</a></li>
+                <li><a href="#comparison">Compare</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Request Demo</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">⚡ Revolutionizing Elder Care with AI</div>
+            
+            <h1>
+                Stop Reacting.<br/>
+                <span class="gradient-text">Start Predicting.</span>
+            </h1>
+            
+            <p class="hero-text">
+                NuvienAI is building the predictive health infrastructure for care facilities — 
+                using AI-powered Personal Wellness Signatures to see risks 7–14 days before they surface.
+            </p>
+            
+            <p class="hero-subtext">
+                We continuously learn each resident’s unique baseline from wearables and ambient sensors, 
+                then flag early shifts that precede falls, UTIs, and acute decline — so your team can intervene 
+                before a crisis, not after.
+            </p>
+            
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                    Schedule Your Demo →
+                </button>
+                <a class="btn-secondary" href="#case-study">Watch 2-Min Overview</a>
+            </div>
+            
+            <div class="trust-signals">
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    <span>HIPAA-Ready Security</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    <span>Built on Evidence-Based Research</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✓</span>
+                    <span>Trusted by Leading Facilities</span>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-number">7-14</div>
+                    <div class="stat-label">Days Advance Warning</div>
+                    <div class="stat-sublabel">Early intervention window</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Continuous Monitoring</div>
+                    <div class="stat-sublabel">Never miss a signal</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧠</div>
+                    <div class="stat-number">AI</div>
+                    <div class="stat-label">Powered Intelligence</div>
+                    <div class="stat-sublabel">Self-learning system</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Personalized</div>
+                    <div class="stat-sublabel">Individual baselines</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="problem-grid">
+                <div>
+                    <div class="badge">⚠️ The Problem We're Solving</div>
+                    <h2>The Cost of Reactive Care</h2>
+                    <p>A resident feels dizzy. Staff notices they're a bit unsteady. Three days later, they fall and break a hip. The ambulance arrives. The family is devastated. The facility faces scrutiny.</p>
+                    <p>This happens thousands of times every day across care facilities nationwide. Not because staff don't care, but because <strong style="color: white;">traditional monitoring only tells you what's already happened</strong>.</p>
+                    <p style="font-size: 22px; font-weight: 600; color: white;">What if you could see it coming a week before the fall?</p>
+                </div>
+                
+                <div class="solution-box">
+                    <h3>The NuvienAI Difference</h3>
+                    <div class="feature-item">
+                        <div class="feature-icon">🧬</div>
+                        <div>
+                            <h4>Personal Wellness Signatures</h4>
+                            <p style="font-size: 14px; color: #cbd5e1;">Every resident gets their own individualized baseline. We learn what's normal for them.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⏰</div>
+                        <div>
+                            <h4>7-14 Day Advance Warning</h4>
+                            <p style="font-size: 14px; color: #cbd5e1;">Detect subtle changes in sleep, movement, heart rate before they cascade into crises.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡️</div>
+                        <div>
+                            <h4>Proactive Interventions</h4>
+                            <p style="font-size: 14px; color: #cbd5e1;">Time to adjust medication, increase monitoring, notify family, or consult physicians.</p>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <div style="font-size: 14px; color: #cbd5e1;">Real Impact</div>
+                        <div style="font-size: 36px; font-weight: 800; margin: 10px 0;">Prevent incidents</div>
+                        <div style="color: #fda4af; font-size: 16px;">Not just detect them</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study -->
+    <section id="case-study" class="case-study-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">🏆 Real Results</div>
+                <h2>How Auren Vale Haven Reduced Incidents by 87% in 90 Days</h2>
+            </div>
+            
+            <div class="case-grid">
+                <div>
+                    <div class="challenge-box">
+                        <h3>The Challenge</h3>
+                        <p>Auren Vale Haven, a 75-bed assisted living facility in Frederick, MD, was experiencing 12-15 significant incidents per month.</p>
+                        <div class="metric">
+                            <div class="metric-row">
+                                <span>Monthly Incidents</span>
+                                <span class="metric-value">15</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>Family Satisfaction</span>
+                                <span class="metric-value">68%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>Staff Burnout</span>
+                                <span class="metric-value">High</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-box" style="margin-top: 30px;">
+                        <h3>The Results (90 Days)</h3>
+                        <div class="metric">
+                            <div class="metric-row">
+                                <span>Monthly Incidents</span>
+                                <span class="metric-value">2</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>Family Satisfaction</span>
+                                <span class="metric-value">94%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>Staff Satisfaction</span>
+                                <span class="metric-value">High</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 12px; color: #374151; margin-top: 10px;">
+                            *Modeled scenario based on industry benchmarks and projected outcomes. Actual results may vary by facility.
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 24px; margin-bottom: 30px;">The Transformation</h3>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 8px;">Week 1: Implementation</h4>
+                            <p style="color: #64748b;">Deployed wearables and sensors for all residents. Staff completed training. System began learning baseline patterns.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 8px;">Week 2-3: First Predictions</h4>
+                            <p style="color: #64748b;">NuvienAI flagged 6 residents with early warning signs. Interventions prevented 5 potential incidents including 3 falls and 2 UTIs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 8px;">Week 4-8: System Optimization</h4>
+                            <p style="color: #64748b;">Personal Wellness Signatures refined. Care teams became proficient at interpreting alerts. Family portal adoption reached 89%.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 8px;">Day 90: Transformation Complete</h4>
+                            <p style="color: #64748b;">87% reduction in incidents. $42K saved in emergency costs. Staff report feeling more proactive and less stressed.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-box">
+                        <p style="font-size: 18px; margin-bottom: 20px; line-height: 1.6;">"NuvienAI didn't just reduce our incident rate—it transformed our entire care philosophy. We're no longer firefighting. We're preventing fires."</p>
+                        <div style="font-weight: 600;">Margaret Thompson, Executive Director</div>
+                        <div style="font-size: 14px; opacity: 0.75;">Auren Vale Haven</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section id="roi" class="roi-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge" style="background: rgba(244, 63, 94, 0.2);">💰 Calculate Your Savings</div>
+                <h2>See Your Potential ROI</h2>
+                <p style="color: #cbd5e1;">Most facilities see positive ROI within 3-4 months</p>
+            </div>
+            
+            <div class="roi-grid">
+                <div class="calculator-box">
+                    <h3 style="margin-bottom: 30px;">Your Facility</h3>
+                    
+                    <div class="input-group">
+                        <label>Number of Residents</label>
+                        <input type="number" id="residents" value="50" min="1" oninput="calculateROI()">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Current Monthly Incidents</label>
+                        <input type="number" id="incidents" value="10" min="0" oninput="calculateROI()">
+                    </div>
+                    
+                    <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 20px;">
+                        <div style="font-size: 14px; margin-bottom: 15px; color: #cbd5e1;">Estimated Costs Per Incident</div>
+                        <div style="font-size: 12px; line-height: 2;">
+                            <div style="display: flex; justify-content: space-between;"><span style="color: #94a3b8;">Emergency Response</span><span>$1,500</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span style="color: #94a3b8;">Staff Time</span><span>$800</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span style="color: #94a3b8;">Liability/Insurance</span><span>$2,200</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span style="color: #94a3b8;">Reputation Impact</span><span>$1,000</span></div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 600; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 10px;"><span>Average per incident</span><span>$5,500</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="results-box-roi">
+                        <h3 style="margin-bottom: 20px;">Your Projected Savings</h3>
+                        <p style="font-size: 12px; opacity: 0.8; margin-bottom: 20px;">
+                            Estimates based on an average cost of $5,500 per incident. Actual results may vary by facility.
+                        </p>
+                        
+                        <div class="result-item">
+                            <div class="result-label">Monthly Incident Reduction (85%)</div>
+                            <div class="result-value" id="incidentsReduced">9</div>
+                            <div class="result-sublabel">incidents prevented per month</div>
+                        </div>
+                        
+                        <div class="result-item" style="padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+                            <div class="result-label">Monthly Cost Savings</div>
+                            <div class="result-value" id="monthlySavings">$49,500</div>
+                        </div>
+                        
+                        <div class="result-item" style="padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+                            <div class="result-label">Annual Cost Savings</div>
+                            <div class="result-value" id="annualSavings">$594,000</div>
+                            <div class="result-sublabel">Plus improved satisfaction and retention</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); margin-top: 30px;">
+                        <h4 style="margin-bottom: 20px;">Additional Benefits</h4>
+                        <div style="font-size: 14px; line-height: 2;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;"><span style="color: #6ee7b7;">✓</span><span>Lower liability insurance premiums</span></div>
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;"><span style="color: #6ee7b7;">✓</span><span>Increased family satisfaction and referrals</span></div>
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;"><span style="color: #6ee7b7;">✓</span><span>Reduced staff turnover and recruitment costs</span></div>
+                            <div style="display: flex; gap: 10px;"><span style="color: #6ee7b7;">✓</span><span>Enhanced facility reputation and occupancy rates</span></div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" style="width: 100%; margin-top: 30px; padding: 20px; font-size: 18px;">Get Detailed ROI Report</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="comparison" class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose NuvienAI?</h2>
+                <p>See how predictive health infrastructure compares to traditional monitoring</p>
+            </div>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="feature-name">Capability</th>
+                            <th style="text-align: center;"><span class="nuvienai-badge">⚡ NuvienAI</span></th>
+                            <th style="text-align: center; color: #64748b;">Traditional Systems</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="feature-name">Prediction Window</td>
+                            <td style="text-align: center;">
+                                <div class="feature-good">7-14 days advance</div>
+                                <div style="font-size: 14px; color: #64748b;">Proactive intervention</div>
+                            </td>
+                            <td style="text-align: center;" class="feature-bad">
+                                <div>After incident</div>
+                                <div style="font-size: 14px; color: #94a3b8;">Reactive response</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Personalization</td>
+                            <td style="text-align: center;">
+                                <div class="feature-good">Individual baselines</div>
+                                <div style="font-size: 14px; color: #64748b;">Unique per resident</div>
+                            </td>
+                            <td style="text-align: center;" class="feature-bad">
+                                <div>Generic thresholds</div>
+                                <div style="font-size: 14px; color: #94a3b8;">One-size-fits-all</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Monitoring Scope</td>
+                            <td style="text-align: center;">
+                                <div class="feature-good">Multi-event prediction</div>
+                                <div style="font-size: 14px; color: #64748b;">Falls, UTIs, decline, etc.</div>
+                            </td>
+                            <td style="text-align: center;" class="feature-bad">
+                                <div>Fall detection only</div>
+                                <div style="font-size: 14px; color: #94a3b8;">Limited scope</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Data Intelligence</td>
+                            <td style="text-align: center;">
+                                <div class="feature-good">Multi-modal AI</div>
+                                <div style="font-size: 14px; color: #64748b;">Wearables + ambient sensors</div>
+                            </td>
+                            <td style="text-align: center;" class="feature-bad">
+                                <div>Single-point sensing</div>
+                                <div style="font-size: 14px; color: #94a3b8;">Limited data sources</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Family Communication</td>
+                            <td style="text-align: center;">
+                                <div class="feature-good">Automated updates</div>
+                                <div style="font-size: 14px; color: #64748b;">Proactive transparency</div>
+                            </td>
+                            <td style="text-align: center;" class="feature-bad">
+                                <div>Manual reporting</div>
+                                <div style="font-size: 14px; color: #94a3b8;">After-the-fact</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="feature-name">Care Team Insights</td>
+                            <td style="text-align: center;">
+                                <div class="feature-good">AI-generated guidance</div>
+                                <div style="font-size: 14px; color: #64748b;">Actionable recommendations</div>
+                            </td>
+                            <td style="text-align: center;" class="feature-bad">
+                                <div>Raw data only</div>
+                                <div style="font-size: 14px; color: #94a3b8;">Manual interpretation</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" style="padding: 20px 50px; font-size: 18px;">
+                    See NuvienAI in Action →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">⭐ Trusted by Care Professionals</div>
+                <h2>Making a Real Difference</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"NuvienAI caught early signs of UTI development in one of our residents a full week before symptoms appeared. We were able to intervene early and avoid hospitalization."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SC</div>
+                        <div>
+                            <div class="author-name">Sarah Chen, RN</div>
+                            <div class="author-role">Director of Nursing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"As a family member, having daily insights into my mother's wellness gives me tremendous peace of mind. I'm no longer worried about what I don't know."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div>
+                            <div class="author-name">Michael Rodriguez</div>
+                            <div class="author-role">Family Member</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Our incident rates have dropped significantly since implementing NuvienAI. The data-driven insights help us allocate staff resources more effectively."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JW</div>
+                        <div>
+                            <div class="author-name">Jennifer Walsh</div>
+                            <div class="author-role">Facility Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="impact-stat-value">85%</div>
+                    <div class="impact-stat-label">Incident Reduction</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-stat-value">92%</div>
+                    <div class="impact-stat-label">Family Satisfaction</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-stat-value">40%</div>
+                    <div class="impact-stat-label">Staff Efficiency Gain</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-stat-value">$150K</div>
+                    <div class="impact-stat-label">Avg. Annual Savings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about NuvienAI</p>
+            </div>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(0)">
+                        <span>How does NuvienAI predict adverse events 7-14 days in advance?</span>
+                        <span class="faq-icon" id="icon-0">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-0">
+                        NuvienAI creates Personal Wellness Signatures for each resident by continuously learning their unique health patterns through wearables and ambient sensors. Our AI detects subtle deviations from these baselines—changes in sleep quality, movement patterns, heart rate variability, and other vital signs—that often precede adverse events. By identifying these early warning signals, we give care teams time to intervene before small changes cascade into serious problems.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(1)">
+                        <span>What types of adverse events can NuvienAI predict?</span>
+                        <span class="faq-icon" id="icon-1">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-1">
+                        NuvienAI predicts multiple types of adverse health events including falls, UTIs, cognitive decline episodes, cardiovascular issues, respiratory problems, and general health deterioration. Unlike traditional fall detection systems that only respond after an incident, our platform identifies risk factors across a broad spectrum of health concerns.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(2)">
+                        <span>How long does implementation take?</span>
+                        <span class="faq-icon" id="icon-2">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-2">
+                        Most facilities are up and running within 2-4 weeks. This includes sensor installation, staff training, system configuration, and the initial learning period for our AI to establish baseline wellness signatures. We provide comprehensive onboarding support and work with your schedule to minimize disruption.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(3)">
+                        <span>How does NuvienAI handle privacy and security?</span>
+                        <span class="faq-icon" id="icon-3">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-3">
+                        NuvienAI is built with HIPAA-ready, enterprise-grade security. All data is encrypted in transit and at rest, we maintain comprehensive audit trails, and our platform is designed to meet regulatory requirements for protected health information. We also provide documentation to support your facility's compliance program.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(4)">
+                        <span>What hardware is required?</span>
+                        <span class="faq-icon" id="icon-4">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-4">
+                        NuvienAI integrates with standard consumer wearables (fitness trackers, smartwatches) and ambient sensors. We work with your existing technology where possible and can provide recommendations for optimal sensor configurations based on your facility's needs and budget.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(5)">
+                        <span>How much does NuvienAI cost?</span>
+                        <span class="faq-icon" id="icon-5">▼</span>
+                    </div>
+                    <div class="faq-answer" id="answer-5">
+                        Pricing is customized based on facility size, number of residents, and specific feature requirements. Most facilities find significant ROI through reduced incidents, lower liability insurance costs, improved family satisfaction, and operational efficiencies. Contact us for a personalized quote and ROI analysis.
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <p style="color: #64748b; margin-bottom: 20px;">Still have questions?</p>
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Our Team →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="badge" style="background: rgba(244, 63, 94, 0.2); color: #fda4af;">
+                ⚡ Limited Time: Founding Pilot Facilities Program
+            </div>
+            
+            <h2>Stop Reacting to Crises.<br/>Start Preventing Them.</h2>
+            
+            <p>Join the waitlist for our pilot program and be among the first facilities to implement predictive health infrastructure. Limited spots available.</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you within 24 hours.'); event.target.reset();">
+                <input type="email" placeholder="Enter your work email" required>
+                <button type="submit" class="btn-primary">Get Started Free</button>
+            </form>
+            
+            <div class="contact-benefits">
+                <div class="contact-benefit">
+                    <span style="color: #fda4af;">✓</span>
+                    <span>No credit card required</span>
+                </div>
+                <div class="contact-benefit">
+                    <span style="color: #fda4af;">✓</span>
+                    <span>Free ROI analysis included</span>
+                </div>
+                <div class="contact-benefit">
+                    <span style="color: #fda4af;">✓</span>
+                    <span>Response within 24 hours</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="logo">
+                        <span class="heart-icon">♥</span>
+                        <span style="color: white;">NuvienAI</span>
+                    </div>
+                    <p style="margin-top: 20px; font-size: 14px;">Predictive health infrastructure for elderly care facilities.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#case-study">Case Studies</a></li>
+                        <li><a href="#roi">ROI Calculator</a></li>
+                        <li><a href="#comparison">Compare</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">HIPAA Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NuvienAI LLC. Based in Frederick, Maryland. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ROI Calculator
+        function calculateROI() {
+            const residents = parseInt(document.getElementById('residents').value) || 0;
+            const incidents = parseInt(document.getElementById('incidents').value) || 0;
+            
+            const incidentsReduced = Math.round(incidents * 0.85);
+            const monthlySavings = incidentsReduced * 5500;
+            const annualSavings = monthlySavings * 12;
+            
+            document.getElementById('incidentsReduced').textContent = incidentsReduced;
+            document.getElementById('monthlySavings').textContent = '$' + monthlySavings.toLocaleString();
+            document.getElementById('annualSavings').textContent = '$' + annualSavings.toLocaleString();
+        }
+        
+        // FAQ Toggle
+        function toggleFAQ(index) {
+            const answer = document.getElementById('answer-' + index);
+            const icon = document.getElementById('icon-' + index);
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.classList.remove('active');
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+                document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('active'));
+                
+                // Open this FAQ
+                answer.classList.add('active');
+                icon.classList.add('active');
+            }
+        }
+        
+        // Initialize ROI calculator
+        calculateROI();
+    </script>
+</body>
+</html>
+```
