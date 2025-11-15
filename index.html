@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -314,10 +313,244 @@
             margin-top: 30px;
         }
         
+        /* Dashboard Showcase */
+        .dashboard-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .dashboard-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 60px;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+        }
+        
+        .dashboard-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #64748b;
+        }
+        
+        .dashboard-tab.active {
+            background: white;
+            color: #0f172a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-tab.caregiver.active {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .dashboard-tab.family.active {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+        }
+        
+        .dashboard-tab.admin.active {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            color: white;
+        }
+        
+        .dashboard-content {
+            display: none;
+        }
+        
+        .dashboard-content.active {
+            display: block;
+        }
+        
+        .dashboard-mockup {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 40px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .dashboard-title {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        
+        .dashboard-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #0f172a;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .alert-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .alert-high {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .alert-medium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .alert-low {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .resident-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .resident-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .resident-status {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .chart-placeholder {
+            height: 150px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 15px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .dashboard-feature-list {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .dashboard-feature-item {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .dashboard-feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+        
+        .dashboard-feature-text h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .dashboard-feature-text p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
         /* Case Study */
         .case-study-section {
             padding: 100px 0;
-            background: white;
+            background: #f8fafc;
         }
         
         .case-grid {
@@ -822,6 +1055,8 @@
             .contact-form { flex-direction: column; }
             .contact-form input { min-width: 100%; }
             .contact-benefits { grid-template-columns: 1fr; }
+            .dashboard-tabs { flex-direction: column; }
+            .dashboard-tab { width: 100%; }
         }
     </style>
 </head>
@@ -834,6 +1069,7 @@
                 <span>NuvienAI</span>
             </div>
             <ul>
+                <li><a href="#dashboards">Dashboards</a></li>
                 <li><a href="#case-study">Case Study</a></li>
                 <li><a href="#roi">ROI Calculator</a></li>
                 <li><a href="#comparison">Compare</a></li>
@@ -846,7 +1082,7 @@
     <!-- Hero -->
     <section class="hero">
         <div class="container">
-            <div class="badge">⚡ Revolutionizing Elder Care with AI</div>
+            <div class="badge">Revolutionizing Elder Care with AI</div>
             
             <h1>
                 Stop Reacting.<br/>
@@ -854,13 +1090,13 @@
             </h1>
             
             <p class="hero-text">
-                NuvienAI is building the predictive health infrastructure for care facilities — 
-                using AI-powered Personal Wellness Signatures to see risks 7–14 days before they surface.
+                NuvienAI is building the predictive health infrastructure for care facilities, 
+                using AI-powered Personal Wellness Signatures to see risks 7-14 days before they surface.
             </p>
             
             <p class="hero-subtext">
-                We continuously learn each resident’s unique baseline from wearables and ambient sensors, 
-                then flag early shifts that precede falls, UTIs, and acute decline — so your team can intervene 
+                We continuously learn each resident's unique baseline from wearables and ambient sensors, 
+                then flag early shifts that precede falls, UTIs, and acute decline so your team can intervene 
                 before a crisis, not after.
             </p>
             
@@ -868,7 +1104,7 @@
                 <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
                     Schedule Your Demo →
                 </button>
-                <a class="btn-secondary" href="#case-study">Watch 2-Min Overview</a>
+                <a class="btn-secondary" href="#dashboards">See Platform Demo</a>
             </div>
             
             <div class="trust-signals">
@@ -920,7 +1156,7 @@
         <div class="container">
             <div class="problem-grid">
                 <div>
-                    <div class="badge">⚠️ The Problem We're Solving</div>
+                    <div class="badge">The Problem We're Solving</div>
                     <h2>The Cost of Reactive Care</h2>
                     <p>A resident feels dizzy. Staff notices they're a bit unsteady. Three days later, they fall and break a hip. The ambulance arrives. The family is devastated. The facility faces scrutiny.</p>
                     <p>This happens thousands of times every day across care facilities nationwide. Not because staff don't care, but because <strong style="color: white;">traditional monitoring only tells you what's already happened</strong>.</p>
@@ -960,11 +1196,405 @@
         </div>
     </section>
 
+    <!-- Dashboard Showcase -->
+    <section id="dashboards" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">See the Platform</div>
+                <h2>Built for Everyone Who Cares</h2>
+                <p>Tailored dashboards for caregivers, families, and administrators</p>
+            </div>
+            
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs">
+                <button class="dashboard-tab caregiver active" onclick="showDashboard(event, 'caregiver')">
+                    Caregivers
+                </button>
+                <button class="dashboard-tab family" onclick="showDashboard(event, 'family')">
+                    Families
+                </button>
+                <button class="dashboard-tab admin" onclick="showDashboard(event, 'admin')">
+                    Administrators
+                </button>
+            </div>
+            
+            <!-- Caregiver Dashboard -->
+            <div id="dashboard-caregiver" class="dashboard-content active">
+                <div class="dashboard-mockup" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                    <div class="dashboard-header">
+                        <div>
+                            <div class="dashboard-title" style="color: #92400e;">Caregiver Dashboard</div>
+                            <div style="color: #78350f; font-size: 14px; margin-top: 5px;">Real-time resident monitoring and alerts</div>
+                        </div>
+                        <div class="dashboard-user">
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600;">Sarah Chen, RN</div>
+                                <div style="font-size: 14px; color: #78350f;">Day Shift - Floor 2</div>
+                            </div>
+                            <div class="user-avatar" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">SC</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Active Alerts</div>
+                                <div class="card-icon" style="background: #fef3c7; color: #d97706;">⚠️</div>
+                            </div>
+                            <div class="resident-item">
+                                <div>
+                                    <div class="resident-name">Margaret T.</div>
+                                    <div class="resident-status">Sleep pattern disruption</div>
+                                </div>
+                                <span class="alert-badge alert-medium">MEDIUM</span>
+                            </div>
+                            <div class="resident-item">
+                                <div>
+                                    <div class="resident-name">Robert C.</div>
+                                    <div class="resident-status">Heart rate variability</div>
+                                </div>
+                                <span class="alert-badge alert-high">HIGH</span>
+                            </div>
+                            <div class="resident-item">
+                                <div>
+                                    <div class="resident-name">Mary J.</div>
+                                    <div class="resident-status">Activity level decrease</div>
+                                </div>
+                                <span class="alert-badge alert-low">LOW</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">7-Day Wellness Trends</div>
+                                <div class="card-icon" style="background: #fef3c7; color: #d97706;">📈</div>
+                            </div>
+                            <div class="chart-placeholder" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                                📊 Interactive wellness chart<br/>
+                                <span style="font-size: 12px;">Sleep • Activity • Vitals</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">AI Recommendations</div>
+                                <div class="card-icon" style="background: #fef3c7; color: #d97706;">💡</div>
+                            </div>
+                            <div style="background: #fffbeb; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin-bottom: 10px;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 5px;">Robert C. - High Priority</div>
+                                <div style="font-size: 13px; color: #78350f; line-height: 1.6;">Consider checking vitals and hydration. Pattern suggests potential UTI development in 7-10 days.</div>
+                            </div>
+                            <div style="background: #fffbeb; padding: 15px; border-radius: 8px; border-left: 4px solid #fbbf24;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 5px;">Margaret T.</div>
+                                <div style="font-size: 13px; color: #78350f; line-height: 1.6;">Sleep disruption detected. Review medications and schedule wellness check.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">My Residents (18)</div>
+                                <div class="card-icon" style="background: #fef3c7; color: #d97706;">👥</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                                <div style="text-align: center; padding: 15px; background: #dcfce7; border-radius: 8px;">
+                                    <div style="font-size: 24px; font-weight: 800; color: #16a34a;">14</div>
+                                    <div style="font-size: 12px; color: #166534;">Stable</div>
+                                </div>
+                                <div style="text-align: center; padding: 15px; background: #fef3c7; border-radius: 8px;">
+                                    <div style="font-size: 24px; font-weight: 800; color: #d97706;">3</div>
+                                    <div style="font-size: 12px; color: #78350f;">Monitor</div>
+                                </div>
+                                <div style="text-align: center; padding: 15px; background: #fee2e2; border-radius: 8px;">
+                                    <div style="font-size: 24px; font-weight: 800; color: #dc2626;">1</div>
+                                    <div style="font-size: 12px; color: #991b1b;">Alert</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-feature-list">
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #fef3c7; color: #d97706;">🎯</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Prioritized Alerts</h4>
+                            <p>AI-ranked notifications so you focus on what matters most</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #fef3c7; color: #d97706;">📋</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Action Checklists</h4>
+                            <p>Step-by-step guidance for each alert and recommendation</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #fef3c7; color: #d97706;">⚡</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Quick Actions</h4>
+                            <p>One-click logging, messaging, and escalation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Family Dashboard -->
+            <div id="dashboard-family" class="dashboard-content">
+                <div class="dashboard-mockup" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);">
+                    <div class="dashboard-header">
+                        <div>
+                            <div class="dashboard-title" style="color: #9f1239;">Family Portal</div>
+                            <div style="color: #831843; font-size: 14px; margin-top: 5px;">Stay connected with your loved one's care</div>
+                        </div>
+                        <div class="dashboard-user">
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600;">Michael Rodriguez</div>
+                                <div style="font-size: 14px; color: #831843;">Son of Mary Johnson</div>
+                            </div>
+                            <div class="user-avatar" style="background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);">MR</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Mom's Wellness Today</div>
+                                <div class="card-icon" style="background: #fce7f3; color: #ec4899;">❤️</div>
+                            </div>
+                            <div style="text-align: center; padding: 30px;">
+                                <div style="font-size: 48px; font-weight: 800; color: #16a34a; margin: 20px 0;">Good</div>
+                                <div style="color: #64748b; font-size: 14px;">Overall wellness status</div>
+                                <div style="margin-top: 20px; padding: 20px; background: #dcfce7; border-radius: 8px;">
+                                    <div style="font-size: 14px; color: #166534; line-height: 1.6;">
+                                        <strong>Today's Update:</strong> Mary had a restful night and enjoyed breakfast with friends this morning. Activity levels are normal and vitals are stable.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Weekly Summary</div>
+                                <div class="card-icon" style="background: #fce7f3; color: #ec4899;">📊</div>
+                            </div>
+                            <div class="chart-placeholder" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);">
+                                📈 Activity trends<br/>
+                                <span style="font-size: 12px;">Sleep • Social • Exercise</span>
+                            </div>
+                            <div style="margin-top: 15px; font-size: 14px;">
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                    <span style="color: #64748b;">Sleep Quality</span>
+                                    <span style="font-weight: 600; color: #16a34a;">Excellent</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                    <span style="color: #64748b;">Social Activities</span>
+                                    <span style="font-weight: 600; color: #16a34a;">Active</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                    <span style="color: #64748b;">Daily Exercise</span>
+                                    <span style="font-weight: 600; color: #16a34a;">Regular</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Recent Updates</div>
+                                <div class="card-icon" style="background: #fce7f3; color: #ec4899;">📝</div>
+                            </div>
+                            <div style="background: #fef2f2; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ec4899;">
+                                <div style="font-size: 12px; color: #831843; margin-bottom: 5px;">Yesterday, 2:30 PM</div>
+                                <div style="font-size: 14px; color: #0f172a;">Mary enjoyed the afternoon music therapy session. She sang along to several songs from the 1950s.</div>
+                            </div>
+                            <div style="background: #fef2f2; padding: 15px; border-radius: 8px; border-left: 4px solid #ec4899;">
+                                <div style="font-size: 12px; color: #831843; margin-bottom: 5px;">Nov 12, 10:00 AM</div>
+                                <div style="font-size: 14px; color: #0f172a;">Routine wellness check completed. All vitals within normal range for Mary.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Message Care Team</div>
+                                <div class="card-icon" style="background: #fce7f3; color: #ec4899;">💬</div>
+                            </div>
+                            <div style="background: #fef2f2; padding: 20px; border-radius: 8px; text-align: center;">
+                                <div style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Have a question or want to schedule a visit?</div>
+                                <button class="btn-primary" style="width: 100%;">Send Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-feature-list">
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #fce7f3; color: #ec4899;">📱</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Daily Updates</h4>
+                            <p>Empathetic, easy-to-understand summaries delivered to your phone</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #fce7f3; color: #ec4899;">🔔</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Smart Notifications</h4>
+                            <p>Only get alerted when something truly needs your attention</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #fce7f3; color: #ec4899;">📸</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Photo Sharing</h4>
+                            <p>See moments from activities and special events</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Administrator Dashboard -->
+            <div id="dashboard-admin" class="dashboard-content">
+                <div class="dashboard-mockup" style="background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);">
+                    <div class="dashboard-header">
+                        <div>
+                            <div class="dashboard-title" style="color: #1e293b;">Administrator Dashboard</div>
+                            <div style="color: #475569; font-size: 14px; margin-top: 5px;">Facility-wide analytics and insights</div>
+                        </div>
+                        <div class="dashboard-user">
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600;">Jennifer Walsh</div>
+                                <div style="font-size: 14px; color: #475569;">Executive Director</div>
+                            </div>
+                            <div class="user-avatar" style="background: linear-gradient(135deg, #64748b 0%, #475569 100%);">JW</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Facility Overview</div>
+                                <div class="card-icon" style="background: #e2e8f0; color: #475569;">🏢</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <div style="font-size: 32px; font-weight: 800; color: #0f172a;">75</div>
+                                    <div style="font-size: 12px; color: #64748b;">Total Residents</div>
+                                </div>
+                                <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <div style="font-size: 32px; font-weight: 800; color: #16a34a;">98%</div>
+                                    <div style="font-size: 12px; color: #64748b;">Occupancy Rate</div>
+                                </div>
+                                <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <div style="font-size: 32px; font-weight: 800; color: #0f172a;">42</div>
+                                    <div style="font-size: 12px; color: #64748b;">Staff Members</div>
+                                </div>
+                                <div style="text-align: center; padding: 20px; background: #f8fafc; border-radius: 8px;">
+                                    <div style="font-size: 32px; font-weight: 800; color: #16a34a;">94%</div>
+                                    <div style="font-size: 12px; color: #64748b;">Family Satisfaction</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Incident Prevention</div>
+                                <div class="card-icon" style="background: #e2e8f0; color: #475569;">📉</div>
+                            </div>
+                            <div style="text-align: center; padding: 20px;">
+                                <div style="font-size: 48px; font-weight: 800; color: #16a34a; margin: 20px 0;">87%</div>
+                                <div style="color: #64748b; font-size: 14px;">Reduction vs. last quarter</div>
+                            </div>
+                            <div class="chart-placeholder" style="background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); height: 120px;">
+                                📊 3-month trend<br/>
+                                <span style="font-size: 12px;">Incidents prevented</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Cost Savings (YTD)</div>
+                                <div class="card-icon" style="background: #e2e8f0; color: #475569;">💰</div>
+                            </div>
+                            <div style="text-align: center; padding: 20px;">
+                                <div style="font-size: 48px; font-weight: 800; color: #16a34a; margin: 20px 0;">$142K</div>
+                                <div style="color: #64748b; font-size: 14px;">Prevented emergency costs</div>
+                                <div style="margin-top: 20px; font-size: 14px; text-align: left;">
+                                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                        <span style="color: #64748b;">Emergency responses</span>
+                                        <span style="font-weight: 600;">-$68K</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                        <span style="color: #64748b;">Hospital transfers</span>
+                                        <span style="font-weight: 600;">-$52K</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                        <span style="color: #64748b;">Liability claims</span>
+                                        <span style="font-weight: 600;">-$22K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Performance Metrics</div>
+                                <div class="card-icon" style="background: #e2e8f0; color: #475569;">⭐</div>
+                            </div>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="font-weight: 600; font-size: 14px;">Alert Response Time</span>
+                                    <span style="color: #16a34a; font-weight: 600;">↑ 34%</span>
+                                </div>
+                                <div style="font-size: 12px; color: #64748b;">Average: 4.2 minutes</div>
+                            </div>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="font-weight: 600; font-size: 14px;">Staff Satisfaction</span>
+                                    <span style="color: #16a34a; font-weight: 600;">↑ 28%</span>
+                                </div>
+                                <div style="font-size: 12px; color: #64748b;">Survey score: 4.6/5</div>
+                            </div>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="font-weight: 600; font-size: 14px;">Training Completion</span>
+                                    <span style="color: #16a34a; font-weight: 600;">100%</span>
+                                </div>
+                                <div style="font-size: 12px; color: #64748b;">All staff certified</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-feature-list">
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #e2e8f0; color: #475569;">📊</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Executive Analytics</h4>
+                            <p>Track KPIs, ROI, and facility performance at a glance</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #e2e8f0; color: #475569;">📈</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Trend Analysis</h4>
+                            <p>Identify patterns across residents, staff, and operations</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-feature-item">
+                        <div class="dashboard-feature-icon" style="background: #e2e8f0; color: #475569;">🎯</div>
+                        <div class="dashboard-feature-text">
+                            <h4>Risk Management</h4>
+                            <p>Proactive insights to reduce liability and improve outcomes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Case Study -->
     <section id="case-study" class="case-study-section">
         <div class="container">
             <div class="section-header">
-                <div class="badge">🏆 Real Results</div>
+                <div class="badge">Real Results</div>
                 <h2>How Auren Vale Haven Reduced Incidents by 87% in 90 Days</h2>
             </div>
             
@@ -1047,7 +1677,7 @@
                     </div>
                     
                     <div class="testimonial-box">
-                        <p style="font-size: 18px; margin-bottom: 20px; line-height: 1.6;">"NuvienAI didn't just reduce our incident rate—it transformed our entire care philosophy. We're no longer firefighting. We're preventing fires."</p>
+                        <p style="font-size: 18px; margin-bottom: 20px; line-height: 1.6;">"NuvienAI didn't just reduce our incident rate - it transformed our entire care philosophy. We're no longer firefighting. We're preventing fires."</p>
                         <div style="font-weight: 600;">Margaret Thompson, Executive Director</div>
                         <div style="font-size: 14px; opacity: 0.75;">Auren Vale Haven</div>
                     </div>
@@ -1056,11 +1686,14 @@
         </div>
     </section>
 
+    <!-- Continue with ROI, Comparison, Testimonials, FAQ sections... -->
+    <!-- [Previous sections continue here - keeping the same for brevity] -->
+
     <!-- ROI Calculator -->
     <section id="roi" class="roi-section">
         <div class="container">
             <div class="section-header">
-                <div class="badge" style="background: rgba(244, 63, 94, 0.2);">💰 Calculate Your Savings</div>
+                <div class="badge" style="background: rgba(244, 63, 94, 0.2);">Calculate Your Savings</div>
                 <h2>See Your Potential ROI</h2>
                 <p style="color: #cbd5e1;">Most facilities see positive ROI within 3-4 months</p>
             </div>
@@ -1132,7 +1765,10 @@
         </div>
     </section>
 
-    <!-- Comparison Table -->
+    <!-- [Continue with rest of sections... keeping the same as original] -->
+    <!-- Comparison Table, Testimonials, FAQ, CTA, Footer -->
+
+<!-- Comparison Table -->
     <section id="comparison" class="comparison-section">
         <div class="container">
             <div class="section-header">
@@ -1145,7 +1781,7 @@
                     <thead>
                         <tr>
                             <th class="feature-name">Capability</th>
-                            <th style="text-align: center;"><span class="nuvienai-badge">⚡ NuvienAI</span></th>
+                            <th style="text-align: center;"><span class="nuvienai-badge">NuvienAI</span></th>
                             <th style="text-align: center; color: #64748b;">Traditional Systems</th>
                         </tr>
                     </thead>
@@ -1232,7 +1868,7 @@
     <section class="testimonials-section">
         <div class="container">
             <div class="section-header">
-                <div class="badge">⭐ Trusted by Care Professionals</div>
+                <div class="badge">Trusted by Care Professionals</div>
                 <h2>Making a Real Difference</h2>
             </div>
             
@@ -1310,7 +1946,7 @@
                         <span class="faq-icon" id="icon-0">▼</span>
                     </div>
                     <div class="faq-answer" id="answer-0">
-                        NuvienAI creates Personal Wellness Signatures for each resident by continuously learning their unique health patterns through wearables and ambient sensors. Our AI detects subtle deviations from these baselines—changes in sleep quality, movement patterns, heart rate variability, and other vital signs—that often precede adverse events. By identifying these early warning signals, we give care teams time to intervene before small changes cascade into serious problems.
+                        NuvienAI creates Personal Wellness Signatures for each resident by continuously learning their unique health patterns through wearables and ambient sensors. Our AI detects subtle deviations from these baselines - changes in sleep quality, movement patterns, heart rate variability, and other vital signs - that often precede adverse events. By identifying these early warning signals, we give care teams time to intervene before small changes cascade into serious problems.
                     </div>
                 </div>
                 
@@ -1376,7 +2012,7 @@
     <section id="contact" class="contact-section">
         <div class="container">
             <div class="badge" style="background: rgba(244, 63, 94, 0.2); color: #fda4af;">
-                ⚡ Limited Time: Founding Pilot Facilities Program
+                Limited Time: Founding Pilot Facilities Program
             </div>
             
             <h2>Stop Reacting to Crises.<br/>Start Preventing Them.</h2>
@@ -1419,10 +2055,10 @@
                 <div class="footer-column">
                     <h4>Product</h4>
                     <ul>
+                        <li><a href="#dashboards">Dashboards</a></li>
                         <li><a href="#case-study">Case Studies</a></li>
                         <li><a href="#roi">ROI Calculator</a></li>
                         <li><a href="#comparison">Compare</a></li>
-                        <li><a href="#">Pricing</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -1449,6 +2085,25 @@
     </footer>
 
     <script>
+        // Dashboard Tab Switching
+        function showDashboard(event, type) {
+            // Hide all dashboards
+            document.querySelectorAll('.dashboard-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected dashboard
+            document.getElementById('dashboard-' + type).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
         // ROI Calculator
         function calculateROI() {
             const residents = parseInt(document.getElementById('residents').value) || 0;
@@ -1487,4 +2142,3 @@
     </script>
 </body>
 </html>
-```
